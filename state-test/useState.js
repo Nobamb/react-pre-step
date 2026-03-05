@@ -32,8 +32,11 @@ const react = () => {
     // 만약에 states 인덱스(useIndex) 값을 확인하고
     // states 인덱스 값이 undifined이라면(즉, 값이 없다면)
     // index에 해당하는 배열에 값 저장
-    // --------------------------------------------------------------
-    // --------------------------------------------------------------
+    const useIndex = index;
+    if (states[useIndex] === undefined) {
+      states[useIndex] = newState;
+    }
+    const state = states[useIndex];
     // setState(클로저 함수)
     // newState를 확인하고
     // states의 useIndex에 해당하는 인덱스와
@@ -42,16 +45,20 @@ const react = () => {
     // 그 후에 render를 실행하여 렌더링을 발생한다.
     // (렌더링이 된다면 렌더되는 함수 내에서 useState가 실행되기에
     // useState가 다시 실행되어 상태값은 다시 불러와질 것이다.)
-    // --------------------------------------------------------------
+    const setState = (newVal) => {
+      if (states[useIndex] !== newVal) {
+        states[useIndex] = newVal;
+        render();
+      }
+    };
     // --------------------------------------------------------------
     // 전역변수 index의 값을 1 증가
     // 이미 useIndex에 값을 저장하였기에
-    // --------------------------------------------------------------
+    index++;
     // --------------------------------------------------------------
     // state와 setState를 배열형태로 반환
     // 구조분해할당
-    // --------------------------------------------------------------
-    // --------------------------------------------------------------
+    return [state, setState];
   };
 
   // 화면을 그려줄 함수
@@ -68,16 +75,23 @@ const react = () => {
     // <h1>useState 테스트</h1>
     // <button>value값</button>
     // <button>value2값</button>
-    // --------------------------------------------------------------
-    // --------------------------------------------------------------
+    const h1 = document.createElement("h1");
+    h1.innerText = "useState 테스트";
+    const button1 = document.createElement("button");
+    button1.innerText = `value값: ${value}`;
+    const button2 = document.createElement("button");
+    button2.innerText = `value2값: ${value2}`;
+
+    document.body.appendChild(h1);
+    document.body.appendChild(button1);
+    document.body.appendChild(button2);
 
     // 첫번째 버튼 누르면
     // value의 값이 1증가
     // 두번째 버튼 누르면
     // value의 값이 10증가
-    // --------------------------------------------------------------
-
-    // --------------------------------------------------------------
+    button1.addEventListener("click", () => setValue(value + 1));
+    button2.addEventListener("click", () => setValue2(value2 + 10));
   };
 
   // render 함수
@@ -86,18 +100,18 @@ const react = () => {
 
   const render = () => {
     // 화면 초기화후
-    // ----------------------------------------------------------
-    // ----------------------------------------------------------
+    document.body.innerHTML = "";
     // 기존의 화면을 그려주는 함수 다시 실행
     // drawElement 실행
-    // ----------------------------------------------------------
-    // ----------------------------------------------------------
+    drawElement();
     // 전역변수 index의 값 0으로 초기화
     // (useState가 다시 실행되면
     // index를 다시 더하기 때문에 초기화해야 함)
-    // ----------------------------------------------------------
-    // ----------------------------------------------------------
+    index = 0;
   };
+
+  // 처음에 화면 그리기
+  render()
 };
 
 // react 실행
