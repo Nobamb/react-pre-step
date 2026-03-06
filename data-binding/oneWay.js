@@ -15,25 +15,23 @@ let state = { count: 0, price: 50000 };
 // 전체 가격 지정
 let fullPrice = 0;
 
+const priceDisplay = document.getElementById("price-display");
+
+const countDisplay = document.getElementById("count-display");
+
 // 렌더 함수 지정
 const render = () => {
-  // innerHTML 가져옴
-  const htmlContent = document.body.innerHTML;
-  // BODY 내용 비움
-  document.body.innerHTML = "";
+  // state.count 받아옴
+  countDisplay.textContent = state.count;
 
   // price * count의 값을
   // fullPrice에 저장한 뒤에
+  fullPrice = state.price * state.count;
+
   //   fullPrice의 값을 가져와서
   // price-display의 값으로 지정
-
-  // body에 innerhtml 넣음
-  document.body.innerHTML = htmlContent;
-  console.log("성공");
+  priceDisplay.textContent = fullPrice;
 };
-
-// 초기 렌더링
-render();
 
 // 더하기 버튼 지정
 
@@ -43,22 +41,11 @@ const plusButton = document.getElementById("btn-plus");
 
 const minusButton = document.getElementById("btn-minus");
 
-// 더하기 함수
-const plus = () => {
-  // 더하기 실행시에
-  // count-display의 값을 1증가
-};
-
-// 빼기 함수
-const minus = () => {
-  // 더하기 실행시에
-  // count-display의 값을 1감소
-};
-
 // 더하기 버튼 클릭시에
 // plus 함수 실행
 plusButton.addEventListener("click", () => {
-  plus();
+  console.log("a");
+  state.count++;
   // 렌더링
   render();
 });
@@ -66,7 +53,14 @@ plusButton.addEventListener("click", () => {
 // 빼기 버튼 클릭시에
 // minus 함수 실행
 minusButton.addEventListener("click", () => {
-  minus();
+  console.log("b");
+  // 더하기 실행시에
+  // count-display의 값을 1감소
+  state.count--;
+
   // 렌더링
   render();
 });
+
+// 초기 렌더링
+render();
