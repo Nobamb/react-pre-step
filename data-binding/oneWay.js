@@ -1,6 +1,5 @@
 // 단방향 데이터 바인딩
 
-
 //  [훈련 1] 단방향 바인딩: "수강신청 장바구니"
 // 목표: 데이터(State)가 오직 한 방향으로만 흐르며 화면을 제어하는 구조를 만듭니다.
 // 📝 시나리오: 코딩 강의 장바구니에 담긴 강의 수와 총 결제 금액을 보여주는 화면입니다. 사용자는 '+' 와 '-' 버튼을 눌러 강의 수를 조절할 수 있습니다.
@@ -10,4 +9,64 @@
 // 데이터가 변경된 후에는 화면을 그리는 render() 함수가 호출되어, 오직 state 객체의 값을 기준으로만 화면(UI)을 업데이트해야 합니다.
 // 🔥 코치의 힌트 키워드: #단일진실공급원(SSOT) #상태변경함수 #렌더링함수분리
 
+// 개수, 가격 지정
+let state = { count: 0, price: 50000 };
 
+// 전체 가격 지정
+let fullPrice = 0;
+
+// 렌더 함수 지정
+const render = () => {
+  // innerHTML 가져옴
+  const htmlContent = document.body.innerHTML;
+  // BODY 내용 비움
+  document.body.innerHTML = "";
+
+  // price * count의 값을
+  // fullPrice에 저장한 뒤에
+  //   fullPrice의 값을 가져와서
+  // price-display의 값으로 지정
+
+  // body에 innerhtml 넣음
+  document.body.innerHTML = htmlContent;
+  console.log("성공");
+};
+
+// 초기 렌더링
+render();
+
+// 더하기 버튼 지정
+
+const plusButton = document.getElementById("btn-plus");
+
+// 빼기 버튼 지정
+
+const minusButton = document.getElementById("btn-minus");
+
+// 더하기 함수
+const plus = () => {
+  // 더하기 실행시에
+  // count-display의 값을 1증가
+};
+
+// 빼기 함수
+const minus = () => {
+  // 더하기 실행시에
+  // count-display의 값을 1감소
+};
+
+// 더하기 버튼 클릭시에
+// plus 함수 실행
+plusButton.addEventListener("click", () => {
+  plus();
+  // 렌더링
+  render();
+});
+
+// 빼기 버튼 클릭시에
+// minus 함수 실행
+minusButton.addEventListener("click", () => {
+  minus();
+  // 렌더링
+  render();
+});
