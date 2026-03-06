@@ -33,3 +33,13 @@ function changeText() {
   state.text = "반갑습니다!"; // 1. 상태 변경
   render();                   // 2. 화면 업데이트
 }
+
+
+// 버튼 요소 가지고 옴(oneway-test-button)
+const oneWayTestButton = document.getElementById("oneway-test-button")
+// click하게 될 경우 changeText 실행하게 함
+oneWayTestButton.addEventListener("click",()=>{
+
+    changeText()
+
+})
