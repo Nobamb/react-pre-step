@@ -17,34 +17,29 @@
 // 🔥 코치의 힌트 키워드: #ES6_Proxy #Object.defineProperty #Setter_Getter
 // (힌트: 단순히 이벤트 리스너에서 DOM을 조작하는 걸 넘어서, 객체의 값이 할당되는 순간을 가로채서 렌더링을 발생시키는 마법(Proxy)을 써보면 어떨까요?)
 
-
 // 입력 요소
 // input-name(이름), input-job(직업)으로 되어있음
 // 둘 다 가져오기
-const inputName = document.getElementById("input-name")
-const inputJob = document.getElementById("input-job")
-
+const inputName = document.getElementById("input-name");
+const inputJob = document.getElementById("input-job");
 
 // 명함 요소
 // card-name(이름), card-job(직업)으로 되어있음
 // 둘 다 가져오기
-const cardName = document.getElementById("card-name")
-const cardJob = document.getElementById("card-job")
-
+const cardName = document.getElementById("card-name");
+const cardJob = document.getElementById("card-job");
 
 // state도 name, job으로 지정하면 좋을듯
-let state = {name : "홍길동", job : "백수"}
-
+let state = { name: "홍길동", job: "백수" };
 
 // 입력을 진행함
-inputName.addEventListener("keydown",(e)=>{
+inputName.addEventListener("keydown", (e) => {
+  // console.log(e.target.value)
 
-    // console.log(e.target.value)
-
-    // state의 name값을 변화시킴
-    state.name = e.target.value
-    // state출력 테스트
-    console.log(state.name)
-
-
-})
+  // state의 name값을 변화시킴
+  state.name = e.target.value;
+  // state출력 테스트
+  // console.log(state.name)
+  //cardName의 텍스트를 state의 name으로 지정
+  cardName.textContent = state.name;
+});
