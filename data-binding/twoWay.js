@@ -24,13 +24,25 @@ const inputName = document.getElementById("input-name");
 const inputJob = document.getElementById("input-job");
 
 // 명함 요소
-// card-name(이름), card-job(직업)으로 되어있음
+// card-name(이름), card-job(직업)으로 되어있음http://xn--o39an5bf2punb91e7t3awqi.com/
 // 둘 다 가져오기
 const cardName = document.getElementById("card-name");
 const cardJob = document.getElementById("card-job");
 
 // state도 name, job으로 지정하면 좋을듯
 let state = { name: "홍길동", job: "백수" };
+
+// 입력을 진행함
+inputJob.addEventListener("keydown", (e) => {
+  // console.log(e.target.value)
+
+  // state의 job값을 변화시킴
+  state.job = e.target.value;
+  // state출력 테스트
+  // console.log(state.job)
+  //cardName의 텍스트를 state의 job으로 지정
+  cardJob.textContent = state.job;
+});
 
 // 입력을 진행함
 inputName.addEventListener("keydown", (e) => {
