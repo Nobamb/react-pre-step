@@ -29,9 +29,41 @@ const inputJob = document.getElementById("input-job");
 const cardName = document.getElementById("card-name");
 const cardJob = document.getElementById("card-job");
 
-// state도 name, job으로 지정하면 좋을듯
-let state = { name: "홍길동", job: "백수" };
+// // state도 name, job으로 지정하면 좋을듯
+// let state = { name: "홍길동", job: "백수" };
 
+// 1. 순수한 원본 데이터
+const rawData = { name: "홍길동", job: "백수" };
+
+// 2. 대리인(Proxy)을 내세워서 state를 만듭니다!
+let state = new Proxy(rawData, {
+  // set 함수는 누군가 state의 값을 변경하려고 할 때 '자동으로' 실행(가로채기)됩니다.
+  set: function(target, key, value) {
+    // target: 원본 객체 (rawData)
+    // key: 변경하려는 속성 이름 (예: "name" 또는 "job")
+    // value: 새로 넣으려는 값 (예: "우주대스타")
+
+    // (1) 실제 데이터 변경 허락!
+    target[key] = value; 
+
+    // (2) 여기가 핵심! 데이터가 바뀌었으니 화면(UI)도 여기서 알아서 바꿔버리자!
+    // 만약 key가 "name"이라면? -> inputName.value와 cardName.textContent를 value로 변경!
+    // 만약 key가 "job"이라면? -> inputJob.value와 cardJob.textContent를 value로 변경!
+
+    if(key === "name"){
+        inputName.value = value
+        cardName.textContent = value
+    }
+
+    if(key === "job"){
+        inputJob.value = value
+        cardJob.textContent = value
+    }
+
+
+    return true; // "값 변경 성공적으로 잘 처리했음!" 하고 알려주는 규칙
+  }
+});
 
 // inputName, inputJob에 기본값 지정(state 값들)
 inputName.value = state.name
@@ -53,7 +85,7 @@ inputJob.addEventListener("keydown", (e) => {
   // state출력 테스트
   // console.log(state.job)
   //cardName의 텍스트를 state의 job으로 지정
-  cardJob.textContent = state.job;
+//   cardJob.textContent = state.job;
 });
 
 // 입력을 진행함
@@ -65,5 +97,5 @@ inputName.addEventListener("keydown", (e) => {
   // state출력 테스트
   // console.log(state.name)
   //cardName의 텍스트를 state의 name으로 지정
-  cardName.textContent = state.name;
+//   cardName.textContent = state.name;
 });
