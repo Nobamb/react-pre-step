@@ -32,6 +32,18 @@ const cardJob = document.getElementById("card-job");
 // state도 name, job으로 지정하면 좋을듯
 let state = { name: "홍길동", job: "백수" };
 
+
+// inputName, inputJob에 기본값 지정(state 값들)
+inputName.value = state.name
+inputJob.value = state.job
+
+// cardName, cardJob에 state 값들 넣기
+cardName.textContent = state.name
+cardJob.textContent = state.job
+
+
+
+
 // 입력을 진행함
 inputJob.addEventListener("keydown", (e) => {
   // console.log(e.target.value)
