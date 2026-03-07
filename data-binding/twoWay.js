@@ -39,6 +39,12 @@ let state = {name : "홍길동", job : "백수"}
 // 입력을 진행함
 inputName.addEventListener("keydown",(e)=>{
 
-    console.log(e.target.value)
+    // console.log(e.target.value)
+
+    // state의 name값을 변화시킴
+    state.name = e.target.value
+    // state출력 테스트
+    console.log(state.name)
+
 
 })
