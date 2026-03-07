@@ -12,6 +12,16 @@ function createLikeButton(containerElement) {
   // (힌트: 이 반환된 함수는 외부 함수의 변수인 buttonEl을 기억하는 '클로저'가 됩니다!)
   return function render(props) {
      // 이곳을 채워주세요!
+    // updateLikeButton에서는
+    // parentState를 props로 전달함
+    
+    // props의 count를 가져옴(likeCount)
+    const likeCount = props.likeCount
+    
+    // 버튼의 텍스트를(buttonEl)
+    // `❤️ 좋아요 (${likeCount})`의 형태로 변환해보기
+    buttonEl.textContent = `❤️ 좋아요 (${likeCount})`
+
   };
 }
 
@@ -30,6 +40,10 @@ const updateLikeButton = createLikeButton(container);
 // 최초 렌더링: 부모의 초기 상태(parentState)를 자식 컴포넌트(updateLikeButton)에게 Props로 전달해서 화면을 그려보세요!
 // (이곳을 채워주세요!)
 
+// createLikeButton으로 생성된 요소는
+// render를 통해 props를 받도록 되어있음
+// 즉, parentDState를 대입하기
+updateLikeButton(parentState)
 
 // 이벤트 리스너: 부모의 버튼을 클릭하면 상태가 변하고, 변경된 상태를 자식에게 Props로 다시 전달!
 document.getElementById("btn-parent-action").addEventListener("click", () => {
@@ -39,4 +53,5 @@ document.getElementById("btn-parent-action").addEventListener("click", () => {
   // 🚨 [핵심 미션 3]
   // 2. 자식 컴포넌트에게 새로운 상태를 Props로 전달하여 리렌더링 시키기!
   // (이곳을 채워주세요!)
+  updateLikeButton(parentState)
 });
